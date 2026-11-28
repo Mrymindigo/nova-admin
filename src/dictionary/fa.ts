@@ -17,9 +17,14 @@ export const fa = {
         title: 'پنل مدیریت',
         username: 'نام کاربری',
         password: 'رمز عبور',
+        usernamePlaceholder: 'نام کاربری را وارد کنید',
+        passwordPlaceholder: 'رمز عبور را وارد کنید',
         login: 'ورود',
+        loggingIn: 'در حال ورود...',
         logout: 'خروج',
         invalidCredentials: 'نام کاربری یا رمز عبور اشتباه است',
+        networkError: 'ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید.',
+        genericError: 'مشکلی پیش آمد. دوباره تلاش کنید.',
     },
     nav: {
         dashboard: 'داشبورد',
@@ -116,8 +121,8 @@ export const fa = {
         },
     },
 
-    profile:{
-        name:'ادمین سایت',
+    profile: {
+        name: 'ادمین سایت',
     }
 
 

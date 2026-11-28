@@ -1,17 +1,20 @@
 import { configureStore } from '@reduxjs/toolkit';
-import settingsReducer from './settingsSlice';
+import { saveToken } from '../storage/authStorage';
 import { saveSettings } from '../storage/settingStorage';
+import authReducer from './authSlice';
+import settingsReducer from './settingsSlice';
 
 export const store = configureStore({
     reducer: {
         settings: settingsReducer,
+        auth: authReducer,
     },
 });
 
-// change localstorage in state
 store.subscribe(() => {
-    const { mode, language } = store.getState().settings;
-    saveSettings(mode, language);
+    const { settings, auth } = store.getState();
+    saveSettings(settings.mode, settings.language);
+    saveToken(auth.token);
 });
 
 export type RootState = ReturnType<typeof store.getState>;

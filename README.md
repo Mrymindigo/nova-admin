@@ -103,7 +103,7 @@ names in the brief, to stay consistent across case-sensitive file systems.
   `useState` or Formik, in the lowest component that needs it.
 - Server data for each page is fetched in the page and held in local state for now.
 - Redux Toolkit is installed for global state (auth, theme, language, lists).
-  🚧 This is the next step; components already receive data via props, so
+ This is the next step; components already receive data via props, so
   moving the lists into slices only changes the pages, not the tables or modals.
 
 ## API Layer
@@ -114,7 +114,7 @@ names in the brief, to stay consistent across case-sensitive file systems.
   functions (`getProducts`, `createProduct`, `deleteProduct`, `getCategories`,
   `getUsers`). All requests go through the axios instance.
 - Responses are typed with TypeScript interfaces; `any` is not used.
-- 🚧 Centralized error handling through an axios interceptor is planned.
+-  Centralized error handling through an axios interceptor is planned.
 
 ## Internationalization
 

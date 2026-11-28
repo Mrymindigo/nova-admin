@@ -1,4 +1,3 @@
-import Profile from "../components/layout/profile";
 
 export type Dictionary = typeof en;
 
@@ -19,9 +18,14 @@ export const en = {
         title: 'Admin Panel',
         username: 'Username',
         password: 'Password',
+        usernamePlaceholder: 'Enter your username',
+        passwordPlaceholder: 'Enter your password',
         login: 'Login',
+        loggingIn: 'Logging in...',
         logout: 'Logout',
         invalidCredentials: 'Invalid username or password',
+        networkError: 'Cannot reach the server. Check your connection.',
+        genericError: 'Something went wrong. Please try again.',
     },
     nav: {
         dashboard: 'Dashboard',
@@ -119,7 +123,7 @@ export const en = {
         },
     },
 
-    profile:{
-        name:'System Admin',
+    profile: {
+        name: 'System Admin',
     }
 }

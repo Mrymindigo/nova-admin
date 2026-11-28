@@ -1,5 +1,6 @@
 
 import type { ProfileProps } from '../../../types/profile'
+import LogoutButton from './logout/logoutBtn';
 import { ProfileContainer, ProfileInfo, ProfileImage, ProfileName, } from './ProfileStyle'
 
 export default function Profile({ src, alt, name, height, width }: ProfileProps) {
@@ -14,6 +15,7 @@ export default function Profile({ src, alt, name, height, width }: ProfileProps)
                 />
 
                 <ProfileName>{name}</ProfileName>
+                <LogoutButton />
             </ProfileInfo>
         </ProfileContainer>
     )
