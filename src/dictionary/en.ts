@@ -2,6 +2,12 @@
 export type Dictionary = typeof en;
 
 export const en = {
+    
+    notFound: {
+        title: 'Page not found',
+        message: 'The page you are looking for does not exist or has been moved.',
+        back: 'Back to products',
+    },
     common: {
         save: 'Save',
         cancel: 'Cancel',
@@ -158,4 +164,6 @@ export const en = {
     profile: {
         name: 'System Admin',
     }
+    // en.ts
+
 }

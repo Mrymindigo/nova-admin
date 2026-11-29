@@ -1,6 +1,11 @@
 export type Dictionary = typeof fa;
 
 export const fa = {
+    notFound: {
+        title: 'صفحه پیدا نشد',
+        message: 'صفحه‌ای که دنبالش هستید وجود ندارد یا جابه‌جا شده است.',
+        back: 'بازگشت به محصولات',
+    },
     common: {
         save: 'ذخیره',
         cancel: 'انصراف',
