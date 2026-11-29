@@ -1,4 +1,4 @@
-import { LuEye, LuPencil, LuTrash2 } from 'react-icons/lu';
+import { LuEye, LuTrash2 } from 'react-icons/lu';
 import { useTranslation } from '../../utils/services/useTranslation';
 import { formatPrice } from '../../utils/services/formatPrice';
 import { translateCategory } from '../../utils/services/translateCategory';
@@ -17,7 +17,7 @@ import {
   ActionButton,
 } from '../../shared/table/TableStyle';
 
-export default function ProductTable({ products, onView, onEdit, onDelete }: ProductTableProps) {
+export default function ProductTable({ products, onView, onDelete }: ProductTableProps) {
   const { t, language } = useTranslation();
 
   return (

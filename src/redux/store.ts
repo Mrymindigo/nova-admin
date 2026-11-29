@@ -4,12 +4,14 @@ import { saveSettings } from '../storage/settingStorage';
 import authReducer from './authSlice';
 import settingsReducer from './settingsSlice';
 import usersReducer from './usersSlice';
+import productsReducer from './productsSlice';
 
 export const store = configureStore({
     reducer: {
         settings: settingsReducer,
         auth: authReducer,
-        users:usersReducer,
+        users: usersReducer,
+        products: productsReducer,
     },
 });
 

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { LuPlus } from 'react-icons/lu';
 import ProductTable from '../../components/products/ProductTable';
@@ -7,9 +6,10 @@ import ConfirmDeleteModal from '../../modals/confirmDelete';
 import AddProductModal from '../../modals/addProduct';
 import Pagination from '../../shared/pagination';
 import SearchInput from '../../shared/searchInput';
-import { getProducts, deleteProduct } from '../../utils/services/productService';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { deleteProductThunk, fetchProducts } from '../../redux/productsSlice';
+import { RequestStatus } from '../../types/Enums/RequestStatus';
 import { filterProducts } from '../../utils/services/filterProducts';
-import { getNextProductId } from '../../utils/services/getNextProductId';
 import { paginate, getTotalPages } from '../../utils/services/paginate';
 import { useTranslation } from '../../utils/services/useTranslation';
 import { PRODUCTS_PAGE_SIZE } from '../../utils/pagination';
@@ -20,10 +20,11 @@ const NOTICE_DURATION_MS = 4000;
 
 const ProductsPage = () => {
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
-  const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
+  const products = useAppSelector((state) => state.products.items);
+  const status = useAppSelector((state) => state.products.status);
+
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
 
@@ -36,19 +37,9 @@ const ProductsPage = () => {
   const [showSuccess, setShowSuccess] = useState(false);
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        setProducts(await getProducts());
-      } catch {
-        setHasError(true);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    load();
-  }, []);
+    dispatch(fetchProducts());
+  }, [dispatch]);
 
-  
   useEffect(() => {
     if (!showSuccess) return;
     const timer = setTimeout(() => setShowSuccess(false), NOTICE_DURATION_MS);
@@ -60,8 +51,7 @@ const ProductsPage = () => {
     setPage(1);
   };
 
-  const handleCreated = (created: Product) => {
-    setProducts((current) => [{ ...created, id: getNextProductId(current) }, ...current]);
+  const handleCreated = () => {
     setQuery('');
     setPage(1);
     setIsAddOpen(false);
@@ -83,8 +73,7 @@ const ProductsPage = () => {
     setIsDeleting(true);
     setHasDeleteError(false);
     try {
-      await deleteProduct(productToDelete.id);
-      setProducts((current) => current.filter((item) => item.id !== productToDelete.id));
+      await dispatch(deleteProductThunk(productToDelete.id)).unwrap();
       setProductToDelete(null);
     } catch {
       setHasDeleteError(true);
@@ -93,8 +82,10 @@ const ProductsPage = () => {
     }
   };
 
-  if (isLoading) return <p>{t.common.loading}</p>;
-  if (hasError) return <p>{t.common.error}</p>;
+  if (status === RequestStatus.Idle || status === RequestStatus.Loading) {
+    return <p>{t.common.loading}</p>;
+  }
+  if (status === RequestStatus.Failed) return <p>{t.common.error}</p>;
 
   const filteredProducts = filterProducts(products, query);
   const totalPages = getTotalPages(filteredProducts.length, PRODUCTS_PAGE_SIZE);

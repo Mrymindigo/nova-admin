@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
 import Modal from '../../shared/modal';
 import ProductForm from '../../components/products/ProductForm';
-import { createProduct, getCategories } from '../../utils/services/productService';
+import { createProductThunk } from '../../redux/productsSlice';
+import { useAppDispatch } from '../../redux/hooks';
+import { getCategories } from '../../utils/services/productService';
 import { useTranslation } from '../../utils/services/useTranslation';
-import type { NewProduct, Product } from '../../types/product';
+import type { NewProduct } from '../../types/product';
 
 interface AddProductModalProps {
     onClose: () => void;
-    onCreated: (product: Product) => void;
+    onCreated: () => void;
 }
 
 export default function AddProductModal({ onClose, onCreated }: AddProductModalProps) {
     const { t } = useTranslation();
+    const dispatch = useAppDispatch();
 
     const [categories, setCategories] = useState<string[]>([]);
     const [isLoadingCategories, setIsLoadingCategories] = useState(true);
@@ -34,7 +37,8 @@ export default function AddProductModal({ onClose, onCreated }: AddProductModalP
     const handleSubmit = async (payload: NewProduct) => {
         setHasSubmitError(false);
         try {
-            onCreated(await createProduct(payload));
+            await dispatch(createProductThunk(payload)).unwrap();
+            onCreated();
         } catch {
             setHasSubmitError(true);
         }
