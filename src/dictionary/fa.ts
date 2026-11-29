@@ -87,6 +87,12 @@ export const fa = {
         darkMode: 'حالت تیره',
         language: 'زبان',
         languageNames: { fa: 'FA', en: 'EN' },
+        title: 'تنظیمات',
+        appearanceTitle: 'ظاهر',
+        appearanceHint: 'ظاهر روشن یا تیره پنل را انتخاب کنید.',
+        languageTitle: 'زبان',
+        languageHint: 'زبان پنل را انتخاب کنید.',
+        languageFull: { fa: 'فارسی', en: 'English' },
     },
     validation: {
         required: 'این فیلد الزامی است',

@@ -88,6 +88,12 @@ export const en = {
         darkMode: 'Dark mode',
         language: 'Language',
         languageNames: { fa: 'FA', en: 'EN' },
+        title: 'Settings',
+        appearanceTitle: 'Appearance',
+        appearanceHint: 'Choose a light or dark look for the panel.',
+        languageTitle: 'Language',
+        languageHint: 'Choose the language of the panel.',
+        languageFull: { fa: 'فارسی', en: 'English' },
     },
     validation: {
         required: 'This field is required',
