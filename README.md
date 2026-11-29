@@ -54,6 +54,7 @@ styled-components · Formik + Yup · react-icons · Vazirmatn font
 - [x] Delete product with a confirmation modal
 - [x] Pagination for products (4 per page) and users (5 per page)
 - [x] Users list kept in a Redux slice (`createAsyncThunk`)
+- [x] Settings page with theme and language choices (shares the same Redux state as the sidebar buttons)
 
 ## Getting started
 
@@ -152,9 +153,12 @@ Redux Toolkit keeps the global state:
 - `settings`: theme and language (saved in `localStorage`)
 - `auth`: token, status and the last login error
 - `users`: the users list and its loading status
+- `products`: the products list and its loading status (add and delete update it)
 
 Typed hooks `useAppDispatch` and `useAppSelector` are used everywhere. Local things
 (search text, page number, open modals, form values) stay in `useState` or Formik.
+
+
 
 ### Languages and theme
 
@@ -186,4 +190,5 @@ Product titles and descriptions come from the API in English only and are shown 
 
 
 | ![Adimin FA](docs/admin-fa-light.png) | ![Admin EN](docs/admin-en-light.png) | ![Admin FA](docs/admin-fa-dark.png)|  ![Admin add](docs/add-product.png) |
- ![Admin view](docs/product-details.png) |
+ ![Admin view](docs/product-details.png) | ![Admin login](docs/login-page.png) | ![Admin setting](docs/setting-page.png) |
+ ![Admin notFound](docs/404-page.png)
