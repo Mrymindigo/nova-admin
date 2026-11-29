@@ -3,11 +3,13 @@ import { saveToken } from '../storage/authStorage';
 import { saveSettings } from '../storage/settingStorage';
 import authReducer from './authSlice';
 import settingsReducer from './settingsSlice';
+import usersReducer from './usersSlice';
 
 export const store = configureStore({
     reducer: {
         settings: settingsReducer,
         auth: authReducer,
+        users:usersReducer,
     },
 });
 

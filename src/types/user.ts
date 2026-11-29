@@ -6,9 +6,20 @@ export interface User {
         firstname: string;
         lastname: string;
     };
-    phone: number;
+    phone: string;
 }
 
+export interface NewUser {
+    firstname: string;
+    lastname: string;
+    username: string;
+    email: string;
+    password: string;
+    phone: string;
+}
+
+export type UserFormValues = NewUser;
+
 export interface UserTableProps {
-  users: User[];
+    users: User[];
 }

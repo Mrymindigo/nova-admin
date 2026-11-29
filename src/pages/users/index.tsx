@@ -1,51 +1,64 @@
-
-import { useEffect, useState } from "react";
-import { getUsers } from '../../utils/services/userService'
-import { filterUsers } from "../../utils/services/filterUsers";
-import { useTranslation } from "../../utils/services/useTranslation";
-import type { User } from '../../types/user';
+import { useEffect, useState } from 'react';
+import { LuPlus } from 'react-icons/lu';
 import UserTable from '../../components/users/UserTable';
-import { Wrapper, Toolbar } from "./Style";
-import SearchInput from "../../shared/searchInput";
+import AddUserModal from '../../modals/addUser';
+import Pagination from '../../shared/pagination';
+import SearchInput from '../../shared/searchInput';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { fetchUsers } from '../../redux/usersSlice';
+import { RequestStatus } from '../../types/Enums/RequestStatus';
+import { USERS_PAGE_SIZE } from '../../utils/pagination';
+import { filterUsers } from '../../utils/services/filterUsers';
+import { getTotalPages, paginate } from '../../utils/services/paginate';
+import { useTranslation } from '../../utils/services/useTranslation';
+import { Wrapper, Toolbar, AddButton, SuccessNotice, EmptyMessage } from './Style';
 
+const NOTICE_DURATION_MS = 4000;
 
 const UserPage = () => {
-
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
-  const [users, setUser] = useState<User[]>([])
-  const [isLoading, setIsLOading] = useState(true)
-  const [hasError, setHAsError] = useState(false)
+  const users = useAppSelector((state) => state.users.items);
+  const status = useAppSelector((state) => state.users.status);
+
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
-
+  const [isAddOpen, setIsAddOpen] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        const data = await getUsers();
-        setUser(data);
-      }
-      catch {
-        setHAsError(true);
-      }
-      finally {
-        setIsLOading(false);
-      }
-    };
-    load();
-  }, [])
+    dispatch(fetchUsers());
+  }, [dispatch]);
 
-  if (isLoading) return <p>{t.common.loading}</p>;
-  if (hasError) return <p>{t.common.error}</p>;
-  if (users.length === 0) return <p>{t.users.empty}</p>;
+  // پیام موفقیت بعد از چند ثانیه محو شود
+  useEffect(() => {
+    if (!showSuccess) return;
+    const timer = setTimeout(() => setShowSuccess(false), NOTICE_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [showSuccess]);
 
   const handleSearchChange = (value: string) => {
     setQuery(value);
     setPage(1);
   };
-  const filteredUsers = filterUsers(users, query);
 
+  const handleCreated = () => {
+    setQuery('');
+    setPage(1);
+    setIsAddOpen(false);
+    setShowSuccess(true);
+  };
+
+  if (status === RequestStatus.Idle || status === RequestStatus.Loading) {
+    return <p>{t.common.loading}</p>;
+  }
+  if (status === RequestStatus.Failed) return <p>{t.common.error}</p>;
+
+  const filteredUsers = filterUsers(users, query);
+  const totalPages = getTotalPages(filteredUsers.length, USERS_PAGE_SIZE);
+  const currentPage = Math.min(page, totalPages);
+  const visibleUsers = paginate(filteredUsers, currentPage, USERS_PAGE_SIZE);
 
   return (
     <Wrapper>
@@ -56,10 +69,28 @@ const UserPage = () => {
           placeholder={t.users.searchPlaceholder}
           ariaLabel={t.common.search}
         />
+        <AddButton type="button" onClick={() => setIsAddOpen(true)}>
+          <LuPlus aria-hidden="true" />
+          {t.users.add}
+        </AddButton>
       </Toolbar>
-      <UserTable users={filteredUsers} />
+
+      {showSuccess && <SuccessNotice role="status">{t.users.form.success}</SuccessNotice>}
+
+      {users.length === 0 ? (
+        <EmptyMessage>{t.users.empty}</EmptyMessage>
+      ) : filteredUsers.length === 0 ? (
+        <EmptyMessage>{t.users.noResults}</EmptyMessage>
+      ) : (
+        <>
+          <UserTable users={visibleUsers} />
+          <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
+        </>
+      )}
+
+      {isAddOpen && <AddUserModal onClose={() => setIsAddOpen(false)} onCreated={handleCreated} />}
     </Wrapper>
   );
-}
+};
 
-export default UserPage
+export default UserPage;

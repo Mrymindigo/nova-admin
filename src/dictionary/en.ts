@@ -96,6 +96,7 @@ export const en = {
         invalidNumber: 'Enter a valid number',
         positive: 'Must be greater than zero',
         invalidUrl: 'Enter a valid URL',
+        invalidPhone: 'Enter a valid phone number',
     },
     pagination: {
         previous: 'Previous page',
@@ -121,6 +122,31 @@ export const en = {
             email: 'Email',
             phone: 'Phone',
         },
+        add: 'Add user',
+        form: {
+            title: 'Add user',
+            fields: {
+                firstname: 'First name',
+                lastname: 'Last name',
+                username: 'Username',
+                email: 'Email',
+                password: 'Password',
+                phone: 'Phone',
+            },
+            placeholders: {
+                firstname: 'e.g. John',
+                lastname: 'e.g. Doe',
+                username: 'e.g. johnd',
+                email: 'name@example.com',
+                password: 'At least 6 characters',
+                phone: 'e.g. 09121234567',
+            },
+            submit: 'Save user',
+            submitting: 'Saving...',
+            success: 'User added successfully',
+            error: 'Could not add the user. Please try again.',
+        },
+
     },
 
     profile: {

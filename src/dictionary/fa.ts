@@ -95,6 +95,7 @@ export const fa = {
         invalidNumber: 'یک عدد معتبر وارد کنید',
         positive: 'عدد باید بزرگ‌تر از صفر باشد',
         invalidUrl: 'آدرس معتبر وارد کنید',
+        invalidPhone: 'شماره تماس معتبر وارد کنید',
     },
     pagination: {
         previous: 'صفحه قبل',
@@ -119,6 +120,31 @@ export const fa = {
             email: 'ایمیل',
             phone: 'شماره تماس',
         },
+        add: 'افزودن کاربر',
+        form: {
+            title: 'افزودن کاربر',
+            fields: {
+                firstname: 'نام',
+                lastname: 'نام خانوادگی',
+                username: 'نام کاربری',
+                email: 'ایمیل',
+                password: 'رمز عبور',
+                phone: 'شماره تماس',
+            },
+            placeholders: {
+                firstname: 'مثلاً علی',
+                lastname: 'مثلاً رضایی',
+                username: 'مثلاً ali_r',
+                email: 'name@example.com',
+                password: 'حداقل ۶ کاراکتر',
+                phone: 'مثلاً 09121234567',
+            },
+            submit: 'ثبت کاربر',
+            submitting: 'در حال ثبت...',
+            success: 'کاربر با موفقیت اضافه شد',
+            error: 'ثبت کاربر انجام نشد. دوباره تلاش کنید.',
+        },
+
     },
 
     profile: {

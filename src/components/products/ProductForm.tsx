@@ -6,7 +6,7 @@ import { useTranslation } from '../../utils/services/useTranslation';
 import { translateCategory } from '../../utils/services/translateCategory';
 import { EMPTY_PRODUCT_FORM } from '../../utils/constants/productForm';
 import type { NewProduct, ProductFormValues } from '../../types/product';
-import { FormBody, SubmitError, Footer, CancelButton, SubmitButton } from './ProductFormStyle';
+import { FormBody, SubmitError, Footer, CancelButton, SubmitButton } from '../../shared/formLayout/Style';
 
 interface ProductFormProps {
   categories: string[];

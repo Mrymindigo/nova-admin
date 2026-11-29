@@ -19,3 +19,29 @@ export const Toolbar = styled.div`
   width: 100%;
   gap: 1rem;
 `;
+
+export const AddButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  color: #ffffff;
+  background: ${({ theme }) => theme.colors.accent};
+  border: none;
+  border-radius: ${({ theme }) => theme.radius.md};
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.accentHover};
+  }
+`;
+
+export const SuccessNotice = styled.div`
+  padding: 0.75rem 1rem;
+  color: ${({ theme }) => theme.colors.success};
+  background: ${({ theme }) => theme.colors.successBg};
+  border-radius: ${({ theme }) => theme.radius.md};
+`;

@@ -53,7 +53,7 @@ export default function ProductTable({ products, onView, onEdit, onDelete }: Pro
                   >
                     <LuEye />
                   </ActionButton>
-                  <ActionButton
+                  {/* <ActionButton
                     type="button"
                     aria-label={t.products.actions.edit}
                     title={t.products.actions.edit}
@@ -61,7 +61,7 @@ export default function ProductTable({ products, onView, onEdit, onDelete }: Pro
                     onClick={() => onEdit?.(product)}
                   >
                     <LuPencil />
-                  </ActionButton>
+                  </ActionButton> */}
                   <ActionButton
                     type="button"
                     $variant="danger"
